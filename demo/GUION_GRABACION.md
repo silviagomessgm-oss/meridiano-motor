@@ -7,6 +7,28 @@ diapositiva del proceso); aquí está **cómo grabarlo**. Duración final objeti
 Regla de toda la grabación: separar lo **medido** (el modelo, evaluado con datos que no vio) de lo **simulado** y de lo
 **supuesto**. Todos los datos son ficticios.
 
+## 0. Formato elegido (29-nov-2026): presentación en directo + 3 vídeos cortos
+
+Solo se graba lo que depende del ordenador local (n8n y el túnel ngrok). Lovable, Supabase y las diapositivas van en
+directo, porque están en la nube.
+
+| Orden | En directo | Vídeo | Contenido del vídeo |
+|---|---|---|---|
+| 1 | Diapositiva del proceso | | |
+| 2 | | **V1 · Datos y motor** (≈ 2,5 min) | W0 carga la hoja → W1 lanza el motor en GitHub → correos en el buzón |
+| 3 | Panel: detalle de una propuesta de riesgo, corregir el texto, ver versiones | | |
+| 4 | | **V2 · Envío** (≈ 40 s) | Aprobar la ampliación → «En seguimiento» → el correo llega al buzón (W5) |
+| 5 | En esa misma ampliación: registrar respuesta y cerrar como ganada con importe; baja de otro contacto con el botón del panel | | |
+| 6 | | **V3 · Alerta** (≈ 40 s) | Cerrar como «Perdido» una cuenta clave → alerta a dirección en el buzón (W2) |
+| 7 | Panel de dirección · consulta de trazabilidad · diapositiva de viabilidad | | |
+
+Reglas para que el directo encaje con los vídeos:
+- Grabar V1, V2 y V3 seguidos y **no ejecutar después `limpiar_grabacion.sql`**: el directo parte del estado que dejan.
+- Tras grabar, **cerrar n8n** hasta la presentación, para que no se lancen solos W1, W4 o W6 y cambien las propuestas.
+- En directo no aprobar ninguna propuesta de correo (necesita W5 en local). Cerrar, registrar respuesta, corregir y dar
+  de baja desde el panel no dependen del ordenador local.
+- Capturas de reserva del panel y de la consulta por si fallara la conexión de la sala.
+
 ## 1. Preparación (el día antes)
 
 1. Supabase, en este orden: `resultado_riesgo.sql`, `importe_ganado.sql`, `panel_direccion.sql`, `baja_cierra.sql`.
