@@ -237,7 +237,7 @@ w2 = flujo("Meridiano · W2 Alertas de cierre", [
     code("Solo cierres", [360, 0], "w2_solo_cierres.js"),
     http("Supabase: propuesta cerrada", [540, 0], "GET",
          SB + "/propuestas?id=eq.{{ $json.propuesta_id }}&select=id,id_cliente,razon_social,fecha_corte,cuenta_clave,requiere_direccion,"
-              "estado_confirmado_comercial,motivo_confirmado,diagnostico_correcto,comentario_comercial,facturacion_en_riesgo",
+              "estado_confirmado_comercial,motivo_confirmado,diagnostico_correcto,comentario_comercial,facturacion_en_riesgo,motivo_rechazo",
          "sb", completa=True),
     code("Alertas de cierre", [720, 0], "w2_alertas.js"),
     correo("Alerta a dirección", [900, 0], "={{ " + CFG + ".correo_direccion }}", "={{ $json.asunto }}", "={{ $json.texto }}"),

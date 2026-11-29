@@ -90,6 +90,17 @@ def test_w2_alerta_solo_en_cierres_que_lo_requieren():
     assert len(al) == 1 and "cuenta clave perdida" in al[0]["asunto"] and "m@x" in al[0]["texto"]
 
 
+def test_w2_alerta_al_rechazar_cuenta_clave_o_de_direccion():
+    ev = lambda acc, pid: {"body": {"type": "INSERT", "table": "eventos_propuesta",
+                                    "record": {"propuesta_id": pid, "accion": acc, "usuario": "m@x", "creado_en": "2026-11-29"}}}
+    sel = correr("w2_solo_cierres.js", {"nodos": {"Evento registrado en Supabase": [ev("rechazar", 7), ev("aprobar", 7), ev("rechazar", 8)]}})
+    assert [(c["propuesta_id"], c["accion"]) for c in sel] == [(7, "rechazar"), (8, "rechazar")]
+    base = dict(PROP, motivo_rechazo="El cliente ya tiene campaña", facturacion_en_riesgo=9000, requiere_direccion=False)
+    props = [{"statusCode": 200, "body": [dict(base, cuenta_clave=True)]}, {"statusCode": 200, "body": [dict(base, cuenta_clave=False)]}]
+    al = correr("w2_alertas.js", {"input": props, "nodos": {"Solo cierres": sel}})
+    assert len(al) == 1 and "rechazada en una cuenta clave" in al[0]["asunto"] and "ya tiene campaña" in al[0]["texto"]
+
+
 def test_w3_agrupa_pendientes():
     com = [{"id_comercial": "COM-01", "nombre": "Martina R", "correo": "m@x"}, {"id_comercial": "COM-02", "nombre": "Juan P", "correo": "j@x"}]
     tareas = [{"id_cliente": "C1", "razon_social": "A", "comercial_asignado": "COM-01", "fecha_limite": "2000-01-01"},
