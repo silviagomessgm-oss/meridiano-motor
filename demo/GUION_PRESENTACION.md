@@ -1,220 +1,176 @@
-# Guion para ensayar la presentación · Meridiano (29-nov-2026)
+# Guion de la defensa · Meridiano: demostración del sistema construido (v2, 29-nov-2026)
 
-Duración total: unos 22 minutos. Si el tiempo de defensa es menor, recorta primero lo marcado con ✂.
-Formato: diapositivas y panel en directo; tres vídeos (V1 datos y motor, V1b modelo, V2 envío, V3 alerta) para lo que
-depende de n8n en local. La diapositiva 26 (checklist) no se presenta: ocúltala.
+**Enfoque:** el trabajo consiste en construir algo que funcione, así que la defensa es una **demostración del sistema
+funcionando**, no un recorrido por las diapositivas. Las diapositivas solo enmarcan (al principio) y cierran (al final);
+las de diseño (nodos, SDD, backlog, auditorías) quedan como **anexo para las preguntas**.
 
-**Cómo usar este guion:** no lo memorices palabra por palabra. Memoriza la **idea clave** de cada bloque (en negrita
-al final) y las frases de transición. Si te quedas en blanco, di la idea clave y pasa a la siguiente diapositiva.
+Duración: unos 20 minutos. ✂ = recortable si el tiempo es menor.
+Formato: lo que depende de n8n en local va en vídeo (V1, V1b, V2, V3); Lovable, Supabase y GitHub, en directo.
 
----
-
-## Bloque 1 · Apertura (1,5 min) · diapositivas 1 y 2
-
-**Diapositiva 1 · Portada**
-> «Buenos días. Meridiano es un medio digital para el público senior que vive de sus anunciantes, y cada año pierde casi
-> un tercio de ellos. Mi proyecto es un sistema con IA que detecta a tiempo qué anunciantes se van a ir y ayuda al
-> equipo comercial a actuar antes. Os lo voy a enseñar funcionando. Todo es ficticio: el medio, los datos y los
-> contactos.»
-
-**Diapositiva 2 · Ficha**
-> «El objetivo es pasar de una retención del 62,6 % a cerca del 66 %, que equivale a conservar cinco anunciantes más al
-> año. He seguido la metodología FORGEN en sus ocho pasos, y la solución está desplegada: base de datos, motor y panel en
-> la nube, y los flujos de automatización en local durante el piloto.»
-
-Idea clave: **un medio pierde un tercio de sus anunciantes; el sistema los detecta antes y el comercial actúa.**
-
-Transición: «Antes de construir nada, seguí un camino con una regla: no se construye hasta demostrar que es viable.»
-
-## Bloque 2 · Método (30 s) · diapositiva 3 ✂
-
-> «Primero entender y diseñar, después construir, y en dos momentos un segundo modelo de IA revisa lo hecho. La
-> viabilidad era la puerta: si no salía positiva, no se construía.»
-
-Idea clave: **diseñar, comprobar viabilidad, construir y que otro modelo lo audite.**
-
-## Bloque 3 · El problema y el proceso (2,5 min) · diapositivas 4, 5 y 6
-
-**Diapositiva 4 · Proceso y objetivos**
-> «Hoy la retención es del 62,6 %: cada año se pierde casi un tercio de los anunciantes y solo se compensa captando
-> otros tantos. En los datos hay señales que avisan antes de que se vayan: compran una sola familia de producto, bajan
-> la inversión, sus campañas rinden poco o cambian de interlocutor.»
-
-**Diapositiva 5 · Proceso actual**
-> «El proceso actual tiene tres fugas, en rojo: se detecta tarde, cuando el anunciante ya no renueva; no se hace
-> seguimiento; y no queda registrado. Todo vive en el correo personal, en Word y en Excel.»
-
-**Diapositiva 6 · Proceso objetivo** (la diapositiva más importante: tómate tu tiempo)
-> «Este es el proceso que he automatizado. Arriba, para qué sirve: que ningún anunciante se pierda sin verlo a tiempo.
-> En rojo, lo que falla hoy en cada fase, y debajo cómo se resuelve. El sistema detecta y prepara la propuesta; la
-> única casilla oscura es la decisión del comercial: nada sale sin su aprobación. Después el sistema envía, avisa del
-> seguimiento, y al cerrar se mide. Y todo queda registrado.»
-
-Idea clave: **tres fugas hoy (tarde, sin seguimiento, sin registro); el sistema prepara y el comercial decide.**
-
-Transición: «¿Merece la pena construirlo?»
-
-## Bloque 4 · Viabilidad (1 min) · diapositiva 7
-
-> «Sale viable con condiciones. El primer año cuesta unos 7.700 euros, entre la construcción y la operación. Si se
-> retienen cinco anunciantes más al año, que es el supuesto, se recupera la inversión en abril de 2027. Las condiciones
-> son cuatro: nada se envía sin aprobación, la IA no inventa cifras, sin consentimiento no sale ningún correo, y el
-> efecto se mide con un grupo de control antes de darlo por bueno.»
-
-Idea clave: **viable con condiciones; el retorno es un supuesto que el grupo de control medirá.**
-
-## Bloque 5 · Diseño (2 min) · diapositivas 8 a 11
-
-**Diapositivas 8 y 9 · Nodos** ✂ (puedes pasar la 9 rápido)
-> «Dividí el proceso en nueve piezas, cada una con una entrada y una salida claras, y decidí quién hace cada una: los
-> flujos, el modelo predictivo, reglas en la base de datos, Claude para redactar y el comercial para decidir.»
-
-**Diapositiva 10 · Diagrama**
-> «Hay dos cadenas. Arriba, la que prepara: carga los datos, elige las cuentas y redacta. Abajo, la que decide y mide:
-> el comercial aprueba, se envía, se sigue y se cierra. Y esta flecha de vuelta es el aprendizaje: lo que confirma el
-> comercial al cerrar sirve para comprobar si el modelo acierta.»
-
-**Diapositiva 11 · Flujos**
-> «En la práctica son flujos de n8n. El central es W1, que cada martes lanza el modelo de riesgo. W0 carga los datos el
-> lunes, W5 envía en cuanto el comercial aprueba y W2 avisa a dirección. La IA solo aparece en las cajas azules, y
-> siempre pasa por un validador.»
-
-Idea clave: **nueve piezas; la IA solo redacta y siempre pasa por un validador; el cierre vuelve al modelo.**
-
-## Bloque 6 · Las piezas (3 min) · diapositivas 12 a 18 (unos 25 segundos cada una)
-
-- **12 · N1 Carga:** «Es la puerta de datos. Si la carga falla, no arranca nada más: mejor parar que trabajar con datos malos.»
-- **13 · N2 Riesgo:** «El modelo es una regresión logística. Lo evalué con fechas que no vio al entrenar: AUC de 0,883,
-  frente a 0,731 de la mejor regla sencilla. Y si algún día falla, el sistema vuelve solo a la regla simple.»
-- **14 · N3 Ampliación** ✂: «No solo se actúa con quien se va: a los clientes estables se les ofrece lo que su sector ya compra.»
-- **15 · N4 Redacción:** «Claude solo redacta. Un validador rechaza el texto si trae una cifra que no está en los datos,
-  un descuento o una mención al riesgo; entonces queda la plantilla.»
-- **16 · N5–N6 Aprobar y enviar:** «La única puerta humana. Las reglas están en la base de datos, no en la pantalla:
-  lo que no cumple, no se guarda.»
-- **17 · N7–N8 Seguir y cerrar:** «El sistema avisa del seguimiento y el cierre es obligatorio, con motivo e importe.
-  Ese cierre es el dato que mide si el modelo acierta.»
-- **18 · N9 Balance** ✂: «Cada lunes, comerciales y dirección reciben el balance de la semana.»
-
-Idea clave: **cada pieza arregla una fuga concreta; la base de datos impone las reglas.**
-
-## Bloque 7 · Auditoría, tecnología y backlog (2 min) · diapositivas 19 a 23
-
-**19 · Auditoría del diseño**
-> «Un segundo modelo, más capaz que el que generó el diseño, lo auditó con una rúbrica fija. Encontró dos fallos graves:
-> que una propuesta se pudiera enviar dos veces y que no hubiera forma de darse de baja. Se corrigieron, y en la segunda
-> pasada no quedó ninguno grave.»
-
-**20 · Tecnología** ✂
-> «n8n para orquestar, Lovable para el panel, Claude Code para construir, y Supabase como base: las reglas viven ahí,
-> así que ninguna pantalla puede saltárselas.»
-
-**21 y 22 · Backlog** ✂ (pasa las dos juntas)
-> «Cuatro épicas y trece historias, cada una con un criterio que se puede comprobar y su test.»
-
-**23 · Auditoría final y despliegue**
-> «La misma auditora revisó el backlog y la solución. La prueba no es que salgan cero hallazgos, sino que ningún fallo
-> grave corregido vuelva a aparecer. Y ahora, mejor que contarlo, os lo enseño.»
-
-Idea clave: **otro modelo audita y los fallos graves se corrigieron; ahora, la demo.**
+**Cómo ensayarlo:** en cada paso hay tres cosas: **qué enseñas**, **qué dices** y **qué demuestra**. Si te quedas en
+blanco, di solo «qué demuestra» y pasa al siguiente paso: es la frase que el tribunal tiene que llevarse.
 
 ---
 
-## Bloque 8 · Demostración (8 min)
+## 0 · Encuadre (2 min) · diapositivas 1, 6 y 25
 
-Antes de empezar, tener abiertos: el vídeo V1, el panel con el usuario comercial, el panel con dirección, el SQL
-Editor con la consulta guardada y los vídeos V2 y V3.
+**Diapositiva 1 · Portada (20 s)**
+> «Meridiano es un medio digital ficticio para el público senior que vive de sus anunciantes y pierde casi un tercio
+> cada año. He construido un sistema que detecta a tiempo qué anunciantes se van y ayuda al equipo comercial a
+> actuar. No os voy a contar cómo lo diseñé: os lo voy a enseñar funcionando. Los datos y contactos son ficticios.»
 
-**1 · V1 Datos y motor (vídeo, ≈ 2,5 min)** · narra encima o deja que suene
-> «Empiezo por los datos: la hoja con clientes, campañas y facturas. W0 los valida y los carga en la base de datos; si
-> una fila está mal, la rechaza y avisa. Después W1 lanza el motor, que calcula el riesgo de cada anunciante y elige las
-> doce cuentas de la semana, cuatro por comercial. Claude redacta cada propuesta y llega el aviso al equipo.»
+**Diapositiva 6 · Proceso objetivo (50 s)**
+> «Este es el proceso que vais a ver, en este orden: el sistema detecta y prepara, el comercial decide (la única
+> casilla oscura: nada sale sin su aprobación), el sistema envía y sigue, y al cerrar se mide. Iré diciendo en qué
+> punto estamos.»
 
-**2 · V1b El modelo (vídeo, ≈ 1,5 min)**
-> «Este es el modelo corriendo en GitHub: puntúa a todos los anunciantes y elige las doce cuentas que más compensan.
-> Tres se reservan como grupo de control, sin acción, para poder medir el efecto. Aquí, en la base de datos, la
-> decisión: probabilidad de abandono, facturación en riesgo y valor esperado de actuar.»
+**Diapositiva 25 · Arquitectura (50 s)**
+> «Estas son las piezas que vais a ver: la hoja de Google con los datos; n8n, que orquesta los flujos; el modelo de
+> abandono, que corre en GitHub; Claude, que redacta; Supabase, la base de datos donde viven las reglas; Lovable, el
+> panel del comercial y de dirección; y Gmail, que envía. Cada pieza deja su resultado en Supabase y eso pone en
+> marcha la siguiente.»
 
-**3 · Panel del comercial (en directo, ≈ 1,5 min)**
-- Abre una propuesta de riesgo: «Por qué está aquí: el motivo, el tipo de riesgo y cuánto factura.»
-- El texto de Claude: corrige una frase y guarda. «Ver versiones: la de la IA y la mía, con mi nombre.»
-> «La IA propone, pero el comercial tiene la última palabra, y cada corrección queda guardada.»
-
-**4 · V2 Envío (vídeo, ≈ 40 s)**
-> «Apruebo la propuesta de ampliación y en segundos llega el correo, con exactamente el texto aprobado. En la demo,
-> todos los correos van a un buzón de pruebas.»
-
-**5 · Seguimiento y cierre (en directo, ≈ 1 min)**
-- En esa misma ampliación: registra la respuesta y **cierra como ganada**.
-> «El importe ganado se rellena solo con el de la propuesta; si el pedido fue distinto, lo cambio.»
-- Otra propuesta: **dar de baja**.
-> «Si un contacto pide la baja, sus propuestas se cierran y el sistema no le vuelve a proponer nada.»
-
-**6 · V3 Alerta (vídeo, ≈ 40 s)**
-> «Si se pierde una cuenta clave, dirección recibe el aviso en el momento, con el motivo.»
-
-**7 · Panel de dirección (en directo, ≈ 1 min)**
-> «Dirección no ve clientes: ve cómo trabaja el equipo. Facturación aprobada y ganada, qué conviene mejorar, el embudo y
-> cada comercial. La venta que acabo de cerrar ya suma aquí.»
-
-**8 · Trazabilidad (en directo, ≈ 30 s)** · consulta guardada en el SQL Editor
-> «Y todo lo que acabamos de hacer ha quedado registrado: quién, cuándo y qué cambió. El panel solo puede escribir a
-> través de una función que lo registra.»
-
-Idea clave de la demo: **el sistema prepara, el comercial decide, dirección mide, y todo queda registrado.**
-
-Si algo falla en directo: «Lo tengo grabado» y pones el clip de reserva correspondiente. No intentes arreglarlo delante
-del tribunal.
+Transición: «Empiezo por donde empieza la semana: los datos.»
 
 ---
 
-## Bloque 9 · Evolución y arquitectura (1,5 min) · diapositivas 24 y 25
+## 1 · Demostración (15 min)
 
-**24 · Evolución** ✂
-> «Lo que queda fuera de este primer despliegue: gobernar el sistema de forma más estricta, que aprenda solo y llevar
-> los flujos a la nube. La base ya existe: una persona decide siempre y todo está registrado.»
+Tener abiertos antes de empezar: los vídeos, el panel con el usuario **comercial**, el panel con **dirección** (otra
+ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución del motor.
 
-**25 · Arquitectura**
-> «En una vista: cada fase deja su resultado en Supabase y ese registro pone en marcha la siguiente. La carga habilita
-> el cálculo, la aprobación dispara el envío y el cierre, la alerta.»
+### Paso 1 · Los datos entran solos · N1 · vídeo V1 (primera parte, ≈ 1 min)
+- **Enseñas:** la hoja de Google → W0 en n8n ejecutándose, nodos en verde → resultado «carga correcta» → Supabase.
+- **Dices:** «Cada lunes por la noche, W0 lee la hoja, comprueba tipos, claves y referencias, y carga en la base de
+  datos. Si una fila está mal la rechaza y avisa; si falla más del 5 %, se para y no carga nada.»
+- **Demuestra:** **los datos llegan validados y sin intervención manual; con datos malos el sistema se para.**
 
-## Bloque 10 · Cierre (1,5 min) · vuelve a la diapositiva 6
+### Paso 2 · El modelo elige las cuentas · N2 · vídeo V1 (segunda parte) + V1b (≈ 2 min)
+- **Enseñas:** W1 lanzando el motor → la ejecución en GitHub en verde → el cuadro de mando (12 propuestas, grupo de
+  control) → en Supabase, la consulta con la decisión del modelo.
+- **Dices:** «El martes, W1 lanza el modelo, una regresión logística que puntúa a todos los anunciantes. No elige
+  solo por riesgo: calcula el valor esperado de actuar, probabilidad por valor de la cuenta, y se queda con las
+  doce que más compensan, cuatro por comercial. Tres cuentas se reservan como grupo de control, para medir el
+  efecto. Aquí está la decisión, cuenta por cuenta.»
+- **Demuestra:** **el modelo corre de verdad cada semana y su decisión queda guardada y explicada.**
+- Si preguntan por la calidad: AUC 0,883 en fechas que no vio, frente a 0,731 de la mejor regla sencilla.
 
-> «Para terminar, separo lo medido de lo supuesto. Lo medido: el modelo sabe dónde mirar, con un AUC de 0,883 en fechas
-> que no vio. Lo supuesto: cuántas cuentas salva una acción. Por eso el sistema reserva un grupo de control, y con un
-> piloto de dos trimestres sabremos en julio de 2027 si actuar compensa.
+### Paso 3 · La IA redacta y un validador la controla · N4 · panel en directo (≈ 1,5 min)
+- **Enseñas:** panel del comercial → la lista de la semana → abre una propuesta de riesgo → «Por qué está aquí» →
+  el texto redactado por Claude.
+- **Dices:** «Cada propuesta llega con el motivo, el tipo de riesgo y la facturación en riesgo. El texto lo redacta
+  Claude con los datos de la cuenta. Antes de guardarlo, un validador lo revisa: si trae una cifra que no está en
+  los datos, un descuento o menciona el riesgo de abandono, se descarta y queda la plantilla.»
+- **Demuestra:** **la IA solo redacta, y lo que redacta pasa un control automático.**
+
+### Paso 4 · El comercial decide · N5 · panel en directo (≈ 1 min)
+- **Enseñas:** corriges una frase → Guardar → «Ver versiones» (plantilla o IA, y tu corrección con tu nombre).
+- **Dices:** «El comercial tiene la última palabra. Corrijo el texto y queda guardada cada versión, con quién la
+  hizo. Las reglas están en la base de datos, no en la pantalla: lo que no las cumple, no se guarda.»
+- **Demuestra:** **la decisión es humana y ninguna corrección se pierde.**
+
+### Paso 5 · Se envía exactamente lo aprobado · N6 · vídeo V2 (≈ 45 s)
+- **Enseñas:** apruebas la ampliación → «Enviando» → «En seguimiento» → el correo en el buzón.
+- **Dices:** «Al aprobar, W5 envía en segundos, y el correo lleva exactamente el texto aprobado. Si el contacto no
+  tiene consentimiento o se ha dado de baja, la base de datos no deja enviarlo. En la demo, todos los correos van a
+  un buzón de pruebas.»
+- **Demuestra:** **nada sale sin aprobación y lo enviado coincide con lo aprobado.**
+
+### Paso 6 · Seguimiento y cierre con resultado e importe · N7–N8 · panel en directo (≈ 1,5 min)
+- **Enseñas:** en esa misma ampliación: «Registrar respuesta» → «Cerrar» → Ganada → el importe aparece relleno →
+  lo cambias → cerrar. El contador «Ganadas» sube.
+- **Dices:** «El sistema avisa al comercial cuándo toca hacer seguimiento. Para cerrar es obligatorio indicar el
+  resultado; si se gana, el importe se rellena con el de la propuesta y el comercial lo ajusta si el pedido fue
+  distinto. En las cuentas en riesgo, además, confirma si el diagnóstico del modelo era correcto: ese es el dato
+  que dice si el modelo acierta.»
+- **Demuestra:** **cada propuesta termina con un resultado medible, y ese resultado vuelve al modelo.**
+
+### Paso 7 · Baja de un contacto · panel en directo (≈ 40 s) ✂
+- **Enseñas:** otra propuesta → «Dar de baja» → pasa a «Cerradas o rechazadas» con el distintivo de baja.
+- **Dices:** «Si un contacto pide la baja, sus propuestas abiertas se cierran solas y el sistema no le vuelve a
+  proponer nada.»
+- **Demuestra:** **el sistema cumple la baja automáticamente, no depende de que alguien se acuerde.**
+
+### Paso 8 · Alerta a dirección · vídeo V3 (≈ 45 s)
+- **Enseñas:** cierre de una cuenta clave como «Perdido» → la alerta en el buzón.
+- **Dices:** «Si se pierde una cuenta clave, o se rechaza actuar sobre ella, dirección recibe el aviso en el momento,
+  con el motivo.»
+- **Demuestra:** **lo importante llega a dirección sin que nadie tenga que avisar.**
+
+### Paso 9 · El panel de dirección · N9 · panel en directo (≈ 1,5 min)
+- **Enseñas:** de arriba abajo: resumen del equipo (facturación aprobada y ganada) → «Qué mejorar» → embudo → por
+  comercial.
+- **Dices:** «Dirección no ve clientes: ve cómo trabaja el equipo. La venta que acabo de cerrar ya suma aquí. Y el
+  sistema le dice qué conviene cambiar: por ejemplo, propuestas sin decidir desde hace días o cuentas que se quedan
+  sin plaza.» Lee un aviso en voz alta.
+- **Demuestra:** **el resultado de la semana se mide solo y se convierte en decisiones de gestión.**
+
+### Paso 10 · Todo queda registrado · Supabase en directo (≈ 1 min)
+- **Enseñas:** la consulta de trazabilidad (y, si da tiempo, la de versiones).
+- **Dices:** «Todo lo que acabamos de hacer está aquí: quién, cuándo, qué cambió y con qué detalle. El panel solo
+  puede escribir a través de una función que lo registra en la misma operación: no hay forma de saltárselo.»
+- **Demuestra:** **trazabilidad completa y no manipulable desde la pantalla.**
+
+### Paso 11 · Cuando algo falla, avisa · clips de fallo (≈ 40 s) ✂
+- **Enseñas:** el clip de W1 con el motor fallando y el correo de fallo.
+- **Dices:** «Un sistema que funciona también tiene que avisar cuando no funciona. Esta mañana el motor falló al
+  guardar un dato; el flujo se detuvo, no publicó nada a medias y dirección recibió el motivo y el enlace. Se
+  corrigió y se volvió a lanzar.»
+- **Demuestra:** **el sistema no falla en silencio: es operable.**
+
+---
+
+## 2 · Cierre (2 min) · diapositiva 6 (o 7 para las cifras)
+
+> «Resumo lo que habéis visto funcionando: los datos entran validados, el modelo elige las cuentas, la IA redacta con
+> control, el comercial decide, se envía lo aprobado, se cierra con resultado e importe, dirección lo mide y todo
+> queda registrado.
 >
-> Las limitaciones: los datos son sintéticos, son pocos anunciantes, el grupo de control solo se sortea en riesgo medio
-> y el tratamiento de contactos sin relación previa debe validarlo una asesoría legal.
+> Separo lo medido de lo supuesto. Medido: el modelo sabe dónde mirar, con un AUC de 0,883 en fechas que no vio.
+> Supuesto: cuántas cuentas salva una acción; por eso el sistema reserva un grupo de control, y un piloto de dos
+> trimestres dirá en julio de 2027 si actuar compensa. Con cinco anunciantes más al año, la inversión se recupera en
+> abril de 2027.
 >
-> Viable con condiciones: decide siempre una persona, la IA no inventa cifras y el efecto se mide antes de darlo por
-> bueno. Gracias.»
-
-Idea clave: **lo medido es que sabe dónde mirar; lo que falta medir, el piloto lo dirá.**
+> Limitaciones: datos sintéticos, pocos anunciantes, el grupo de control solo en riesgo medio, n8n todavía en local y
+> el tratamiento de contactos sin relación previa pendiente de validación legal.
+>
+> Es un sistema que funciona hoy, de punta a punta, y preparado para medir su propio efecto. Gracias.»
 
 ---
 
-## Preguntas probables del tribunal (respuestas cortas)
+## Si algo falla en directo
+
+| Falla | Qué haces |
+|---|---|
+| Lovable no carga | «Lo tengo grabado» → clip de reserva del panel |
+| Supabase no responde | Clip «Consulta de trazabilidad» |
+| Un vídeo no se reproduce | Captura de la pantalla clave y lo cuentas |
+| No aparece la propuesta esperada | Usa cualquier otra de la lista; el recorrido es el mismo |
+
+No intentes arreglar nada delante del tribunal.
+
+## Preguntas probables (respuestas cortas)
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Por qué no deja que la IA envíe sola? | Porque el riesgo de equivocarse con un anunciante es alto y la relación es del comercial. La IA prepara; la persona decide. |
-| ¿Cómo sabe que el modelo funciona? | Lo evalué con fechas que no vio al entrenar: AUC 0,883 frente a 0,731 de la regla sencilla, y acierta el 92 % del 25 % de más riesgo. |
-| ¿Y si el modelo se equivoca? | El comercial confirma cada cierre; si en 30 casos el acuerdo baja del 70 %, el sistema vuelve solo a la regla simple. |
-| ¿Cómo evita que la IA invente? | Un validador revisa cada texto: si trae cifras que no están en los datos, descuentos o habla del riesgo, se descarta y queda la plantilla. |
-| ¿El retorno es real? | No, es un supuesto: cinco anunciantes más al año. Lo medirá el grupo de control en el piloto. |
-| ¿Por qué n8n en local? | Decisión del piloto, por coste. El paso a la nube está documentado y no cambia nada más. |
-| ¿Qué pasa con la protección de datos? | Sin consentimiento no sale ningún correo comercial; la baja cierra todo y no se vuelve a proponer. El caso de contactos sin relación previa lo validaría una asesoría legal. |
-| ¿Qué ha hecho la IA y qué ha hecho usted? | Claude Code me ayudó a construir; las decisiones de diseño, el modelo elegido y las pruebas las tomé y validé yo, y otro modelo auditó el resultado. |
+| ¿Esto funciona de verdad o es un prototipo? | Funciona de punta a punta con datos sintéticos: lo habéis visto cargar, calcular, redactar, enviar, cerrar y medir. Solo n8n está en local durante el piloto; su paso a la nube está documentado. |
+| ¿Por qué no envía la IA sola? | Porque la relación con el anunciante es del comercial y un error cuesta caro. La IA prepara; la persona decide. |
+| ¿Cómo sabe que el modelo funciona? | Evaluado con fechas que no vio: AUC 0,883 frente a 0,731; acierta el 92 % del 25 % de más riesgo. Y cada cierre del comercial lo vuelve a comprobar. |
+| ¿Y si el modelo empieza a fallar? | Si en 30 cierres el acuerdo con el comercial baja del 70 %, el sistema vuelve solo a la regla simple. |
+| ¿Cómo evita que la IA invente? | Un validador revisa cada texto antes de guardarlo; si no pasa, queda la plantilla. |
+| ¿Cómo lo ha probado? | Con pruebas automáticas en el repositorio (más de 140, sobre la base de datos y los flujos) y con un segundo modelo de IA que auditó el diseño y la solución. |
+| ¿El retorno es real? | No, es un supuesto. Lo medirá el grupo de control en el piloto. |
+| ¿Qué ha hecho la IA y qué usted? | Claude Code me ayudó a construir; yo tomé las decisiones de diseño, elegí el modelo y validé las pruebas, y otro modelo auditó el resultado. |
+| ¿Cómo puedo verlo yo? | El código, el esquema y los flujos están en el repositorio de GitHub, y puedo dar acceso al panel. |
 
-Si no sabes una respuesta: «Es una buena pregunta; no lo he medido, y sería lo siguiente que comprobaría en el piloto.»
+Si no sabes la respuesta: «No lo he medido; sería lo siguiente que comprobaría en el piloto.»
 
 ## Plan de ensayo
 
-1. **Día 1:** lee el guion en voz alta dos veces, con las diapositivas delante. Cronometra cada bloque.
-2. **Día 2:** ensaya sin leer, solo con las ideas clave. Si un bloque se alarga, recorta lo marcado con ✂.
-3. **Día 3:** ensayo completo con los vídeos y el panel, como si fuera el día. Grábate con el móvil y escúchate una vez.
-4. **El día:** repasa solo las ideas clave y la tabla de preguntas.
+1. **Día 1:** recorre la demo con el panel y los vídeos, leyendo el guion. Cronometra cada paso.
+2. **Día 2:** repite sin leer, diciendo solo «qué demuestra» en cada paso; recorta lo marcado con ✂ si te pasas.
+3. **Día 3:** ensayo completo como el día de la defensa, con las ventanas abiertas en el orden de uso. Grábate una vez.
+4. **El día:** repasa solo la columna «qué demuestra» y la tabla de preguntas.
 
-Para los nervios: aprende de memoria solo la primera frase («Meridiano es un medio digital para el público senior…») y
-la última («Viable con condiciones… Gracias»). Empezar y terminar seguros es lo que más tranquiliza; lo del medio lo
-sostienen las diapositivas.
+Memoriza la primera frase («Meridiano es un medio digital ficticio…») y la última («Es un sistema que funciona hoy,
+de punta a punta… Gracias»). El resto lo sostiene la propia demostración.
