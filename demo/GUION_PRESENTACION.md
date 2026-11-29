@@ -1,14 +1,39 @@
-# Guion de la defensa · Meridiano: demostración del sistema construido (v2, 29-nov-2026)
+# Guion de la defensa · Meridiano: demostración del sistema construido (v3, 29-nov-2026, online)
 
 **Enfoque:** el trabajo consiste en construir algo que funcione, así que la defensa es una **demostración del sistema
 funcionando**, no un recorrido por las diapositivas. Las diapositivas solo enmarcan (al principio) y cierran (al final);
 las de diseño (nodos, SDD, backlog, auditorías) quedan como **anexo para las preguntas**.
 
-Duración: unos 20 minutos. ✂ = recortable si el tiempo es menor.
+Duración: unos 22 minutos. ✂ = recortable si el tiempo es menor.
+En cada paso se enseña **qué hace** el sistema (el resultado, en el panel o en el buzón) y **cómo lo hace** (la pieza
+que lo resuelve: el flujo de n8n, la tabla o la regla de Supabase, el código en GitHub). El «cómo» dura 20–30 segundos
+por paso: se enseña, no se explica línea a línea.
 Formato: lo que depende de n8n en local va en vídeo (V1, V1b, V2, V3); Lovable, Supabase y GitHub, en directo.
 
 **Cómo ensayarlo:** en cada paso hay tres cosas: **qué enseñas**, **qué dices** y **qué demuestra**. Si te quedas en
 blanco, di solo «qué demuestra» y pasa al siguiente paso: es la frase que el tribunal tiene que llevarse.
+
+## Montaje de pantalla (presentación online)
+
+1. **Comparte la pantalla entera**, no una ventana: así puedes saltar entre el navegador, los vídeos y las diapositivas
+   sin volver a compartir. Si la herramienta lo permite, marca «compartir el audio del ordenador» para los vídeos.
+2. **Un solo navegador con las pestañas en el orden de uso:**
+   1. diapositivas (o PowerPoint aparte, en modo ventana, no a pantalla completa);
+   2. GitHub: la ejecución del motor del 29-nov · `modelo_churn/puntuar.py` · `n8n/codigo/w1_validador.js`;
+   3. n8n: W0 · W1 · W5 · W2 (solo para enseñar el lienzo; si n8n no está abierto, usa las capturas);
+   4. panel **comercial** (Lovable);
+   5. panel **dirección** (otra ventana o perfil del navegador, con su sesión);
+   6. Supabase: Table Editor y SQL Editor con las consultas guardadas.
+3. **Vídeos** abiertos en el reproductor, en una carpeta con los clips numerados en el orden de uso (01_V1, 02_V1b…).
+4. **Zoom del navegador al 125 %** y letra grande en el SQL Editor: en una videollamada la imagen se comprime.
+5. **Silencia las notificaciones** (Windows: «No molestar») y cierra el correo personal, WhatsApp y Slack.
+6. **Nada secreto en pantalla:** en n8n no abras «Configuración» ni los nodos de credenciales (Claude, GitHub,
+   Supabase, Gmail); en Supabase no abras «Project Settings → API» ni «Database → Webhooks» (muestra la URL del
+   túnel); en GitHub no abras «Settings».
+7. **n8n el día de la defensa:** tiene tareas programadas (lunes 7:00, 8:15 y 21:00; martes 7:00). Si la defensa
+   coincide con esas horas, no lo abras y usa capturas de los lienzos (hazlas ahora). Para enseñar un lienzo no hace
+   falta ejecutar nada.
+8. Ten una segunda pantalla o el móvil con este guion abierto: en pantalla compartida no lo pueden ver.
 
 ---
 
@@ -34,7 +59,7 @@ Transición: «Empiezo por donde empieza la semana: los datos.»
 
 ---
 
-## 1 · Demostración (15 min)
+## 1 · Demostración (17 min)
 
 Tener abiertos antes de empezar: los vídeos, el panel con el usuario **comercial**, el panel con **dirección** (otra
 ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución del motor.
@@ -44,6 +69,7 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
 - **Dices:** «Cada lunes por la noche, W0 lee la hoja, comprueba tipos, claves y referencias, y carga en la base de
   datos. Si una fila está mal la rechaza y avisa; si falla más del 5 %, se para y no carga nada.»
 - **Demuestra:** **los datos llegan validados y sin intervención manual; con datos malos el sistema se para.**
+- **Cómo está hecho (25 s):** lienzo de W0 en n8n: «lee la hoja → prepara y valida → carga por lotes → registra → avisa». En Supabase, Table Editor → `fact_campanas`: «aquí están, ya en tablas». No abras el nodo «Configuración».
 
 ### Paso 2 · El modelo elige las cuentas · N2 · vídeo V1 (segunda parte) + V1b (≈ 2 min)
 - **Enseñas:** W1 lanzando el motor → la ejecución en GitHub en verde → el cuadro de mando (12 propuestas, grupo de
@@ -53,6 +79,7 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   doce que más compensan, cuatro por comercial. Tres cuentas se reservan como grupo de control, para medir el
   efecto. Aquí está la decisión, cuenta por cuenta.»
 - **Demuestra:** **el modelo corre de verdad cada semana y su decisión queda guardada y explicada.**
+- **Cómo está hecho (30 s):** en GitHub, `modelo_churn/puntuar.py`: «este es el modelo que se ejecuta cada martes; las variables son recencia, frecuencia, inversión y señales como el cambio de interlocutor». En la ejecución de Actions, los pasos en verde. En Supabase, las columnas `prob_abandono` y `valor_esperado_accion` de `propuestas`.
 - Si preguntan por la calidad: AUC 0,883 en fechas que no vio, frente a 0,731 de la mejor regla sencilla.
 
 ### Paso 3 · La IA redacta y un validador la controla · N4 · panel en directo (≈ 1,5 min)
@@ -62,12 +89,14 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   Claude con los datos de la cuenta. Antes de guardarlo, un validador lo revisa: si trae una cifra que no está en
   los datos, un descuento o menciona el riesgo de abandono, se descarta y queda la plantilla.»
 - **Demuestra:** **la IA solo redacta, y lo que redacta pasa un control automático.**
+- **Cómo está hecho (25 s):** lienzo de W1: «Claude: redactar material» → «Validador (sensor Govern)». En GitHub, `n8n/codigo/w1_validador.js`, las primeras líneas: «toda cifra debe estar en los datos; ninguna condición económica; ninguna mención al riesgo». No abras el nodo de Claude (lleva la credencial).
 
 ### Paso 4 · El comercial decide · N5 · panel en directo (≈ 1 min)
 - **Enseñas:** corriges una frase → Guardar → «Ver versiones» (plantilla o IA, y tu corrección con tu nombre).
 - **Dices:** «El comercial tiene la última palabra. Corrijo el texto y queda guardada cada versión, con quién la
   hizo. Las reglas están en la base de datos, no en la pantalla: lo que no las cumple, no se guarda.»
 - **Demuestra:** **la decisión es humana y ninguna corrección se pierde.**
+- **Cómo está hecho (25 s):** en Supabase, Table Editor → `material_versiones`: la fila de Claude y la tuya. Después, Database → Functions → `accion_panel`: «el panel no escribe en las tablas: solo puede llamar a esta función, que comprueba permisos y deja la traza».
 
 ### Paso 5 · Se envía exactamente lo aprobado · N6 · vídeo V2 (≈ 45 s)
 - **Enseñas:** apruebas la ampliación → «Enviando» → «En seguimiento» → el correo en el buzón.
@@ -75,6 +104,7 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   tiene consentimiento o se ha dado de baja, la base de datos no deja enviarlo. En la demo, todos los correos van a
   un buzón de pruebas.»
 - **Demuestra:** **nada sale sin aprobación y lo enviado coincide con lo aprobado.**
+- **Cómo está hecho (20 s):** lienzo de W5: «la aprobación en Supabase avisa a n8n → reserva el envío (así no puede salir dos veces) → Gmail → registra el envío».
 
 ### Paso 6 · Seguimiento y cierre con resultado e importe · N7–N8 · panel en directo (≈ 1,5 min)
 - **Enseñas:** en esa misma ampliación: «Registrar respuesta» → «Cerrar» → Ganada → el importe aparece relleno →
@@ -84,18 +114,21 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   distinto. En las cuentas en riesgo, además, confirma si el diagnóstico del modelo era correcto: ese es el dato
   que dice si el modelo acierta.»
 - **Demuestra:** **cada propuesta termina con un resultado medible, y ese resultado vuelve al modelo.**
+- **Cómo está hecho (20 s):** en Supabase, la fila de esa propuesta en `propuestas`: `desenlace = ganada`, `importe_ganado_eur` e `importe_ganado_origen`. «Si falta el resultado, la base de datos no deja cerrar: lo impone una regla, no la pantalla».
 
 ### Paso 7 · Baja de un contacto · panel en directo (≈ 40 s) ✂
 - **Enseñas:** otra propuesta → «Dar de baja» → pasa a «Cerradas o rechazadas» con el distintivo de baja.
 - **Dices:** «Si un contacto pide la baja, sus propuestas abiertas se cierran solas y el sistema no le vuelve a
   proponer nada.»
 - **Demuestra:** **el sistema cumple la baja automáticamente, no depende de que alguien se acuerde.**
+- **Cómo está hecho (15 s):** Table Editor → `exclusiones`: el correo dado de baja. «Al insertarse aquí, una regla cierra sus propuestas abiertas e impide crear nuevas».
 
 ### Paso 8 · Alerta a dirección · vídeo V3 (≈ 45 s)
 - **Enseñas:** cierre de una cuenta clave como «Perdido» → la alerta en el buzón.
 - **Dices:** «Si se pierde una cuenta clave, o se rechaza actuar sobre ella, dirección recibe el aviso en el momento,
   con el motivo.»
 - **Demuestra:** **lo importante llega a dirección sin que nadie tenga que avisar.**
+- **Cómo está hecho (15 s):** lienzo de W2: «cada acción registrada en Supabase avisa a este flujo; filtra los cierres y rechazos, lee la propuesta y decide si avisar».
 
 ### Paso 9 · El panel de dirección · N9 · panel en directo (≈ 1,5 min)
 - **Enseñas:** de arriba abajo: resumen del equipo (facturación aprobada y ganada) → «Qué mejorar» → embudo → por
@@ -104,12 +137,14 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   sistema le dice qué conviene cambiar: por ejemplo, propuestas sin decidir desde hace días o cuentas que se quedan
   sin plaza.» Lee un aviso en voz alta.
 - **Demuestra:** **el resultado de la semana se mide solo y se convierte en decisiones de gestión.**
+- **Cómo está hecho (20 s):** en Supabase, las vistas `equipo_semana` y `recomendaciones_direccion`: «el panel no calcula nada; lee estas vistas, y los avisos de «Qué mejorar» son reglas fijas, no opiniones de la IA».
 
 ### Paso 10 · Todo queda registrado · Supabase en directo (≈ 1 min)
 - **Enseñas:** la consulta de trazabilidad (y, si da tiempo, la de versiones).
 - **Dices:** «Todo lo que acabamos de hacer está aquí: quién, cuándo, qué cambió y con qué detalle. El panel solo
   puede escribir a través de una función que lo registra en la misma operación: no hay forma de saltárselo.»
 - **Demuestra:** **trazabilidad completa y no manipulable desde la pantalla.**
+- **Cómo está hecho:** es la tabla `eventos_propuesta`; la consulta la cruza con `propuestas` para mostrar el nombre de la empresa.
 
 ### Paso 11 · Cuando algo falla, avisa · clips de fallo (≈ 40 s) ✂
 - **Enseñas:** el clip de W1 con el motor fallando y el correo de fallo.
@@ -117,6 +152,7 @@ ventana), el SQL Editor con las consultas guardadas y GitHub en la ejecución de
   guardar un dato; el flujo se detuvo, no publicó nada a medias y dirección recibió el motivo y el enlace. Se
   corrigió y se volvió a lanzar.»
 - **Demuestra:** **el sistema no falla en silencio: es operable.**
+- **Cómo está hecho (15 s):** lienzo de W1, la rama «Solo si falla el motor» → «Aviso a dirección: fallo del motor»; y W9, que avisa de un error en cualquier flujo.
 
 ---
 
