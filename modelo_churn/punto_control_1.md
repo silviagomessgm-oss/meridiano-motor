@@ -1,5 +1,7 @@
 # Punto de control 1 · Descripción del panel (generado automáticamente)
 
+> **Nota sobre los datos (30-nov-2026):** todos los datos del caso son sintéticos; no hay ningún dato real. En este documento, «datos originales» u «originales» significa la **primera versión de los datos sintéticos del caso** (de octubre de 2023 en adelante), y «datos ampliados», el histórico sintético que se generó después (desde 2020) conservando esa primera versión. Las fechas de prueba pertenecen a la primera versión y no intervinieron ni en la generación del histórico ni en el entrenamiento.
+
 Datos: `tablas` (campañas de 2020-01-01 a 2026-11-01). Límite de W: 2026-09-01.
 
 Fechas de corte (21): 2020-12-31, 2021-03-31, 2021-06-30, 2021-09-30, 2021-12-31, 2022-03-31, 2022-06-30, 2022-09-30, 2022-12-31, 2023-03-31, 2023-06-30, 2023-09-30, 2023-12-31, 2024-03-31, 2024-06-30, 2024-09-30, 2024-12-31, 2025-03-31, 2025-06-30, 2025-09-30, 2025-12-31.

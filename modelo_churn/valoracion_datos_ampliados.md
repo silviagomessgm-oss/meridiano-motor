@@ -1,5 +1,7 @@
 # Valoración de los datos ampliados (`tablas_ampliadas/`) · versión 3
 
+> **Nota sobre los datos (30-nov-2026):** todos los datos del caso son sintéticos; no hay ningún dato real. En este documento, «datos originales» u «originales» significa la **primera versión de los datos sintéticos del caso** (de octubre de 2023 en adelante), y «datos ampliados», el histórico sintético que se generó después (desde 2020) conservando esa primera versión. Las fechas de prueba pertenecen a la primera versión y no intervinieron ni en la generación del histórico ni en el entrenamiento.
+
 Fecha: 2026-11-27. Datos regenerados en `main` (commit a3525ce). Las cifras salen de `valoracion_utilidad.md`
 (`python -m modelo_churn.valorar_ampliacion`) y de `punto_control_1.md`. Las versiones 1 y 2 de esta valoración quedan en
 el historial de git (commits e06f69c y 590155b). La validación usa solo cortes originales de entrenamiento (mar-25 y

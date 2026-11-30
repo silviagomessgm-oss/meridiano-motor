@@ -1,5 +1,7 @@
 # Registro de decisiones · Modelo de abandono de anunciantes
 
+> **Nota sobre los datos (30-nov-2026):** todos los datos del caso son sintéticos; no hay ningún dato real. En este documento, «datos originales» u «originales» significa la **primera versión de los datos sintéticos del caso** (de octubre de 2023 en adelante), y «datos ampliados», el histórico sintético que se generó después (desde 2020) conservando esa primera versión. Las fechas de prueba pertenecen a la primera versión y no intervinieron ni en la generación del histórico ni en el entrenamiento.
+
 Quién decide: **Alumna** (dirección del proyecto) o **Claude** (propuesta técnica).
 Estado: *aprobada*, *pendiente* (espera aprobación en un punto de control) o *rechazada*.
 

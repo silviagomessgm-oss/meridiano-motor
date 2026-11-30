@@ -1,5 +1,7 @@
 # Modelo de abandono de anunciantes · Meridiano
 
+> **Nota sobre los datos (30-nov-2026):** todos los datos del caso son sintéticos; no hay ningún dato real. En este documento, «datos originales» u «originales» significa la **primera versión de los datos sintéticos del caso** (de octubre de 2023 en adelante), y «datos ampliados», el histórico sintético que se generó después (desde 2020) conservando esa primera versión. Las fechas de prueba pertenecen a la primera versión y no intervinieron ni en la generación del histórico ni en el entrenamiento.
+
 Informe final del modelo que estima, para cada anunciante activo, la probabilidad de que abandone en los 210 días
 siguientes. Proyecto final del Programa Superior en IA Aplicada a Marketing y Ventas (ESIC). Datos sintéticos del TFP.
 Todas las cifras salen de la ejecución del código de `modelo_churn/` (ver «Cómo reproducirlo»). Las decisiones, con quién
